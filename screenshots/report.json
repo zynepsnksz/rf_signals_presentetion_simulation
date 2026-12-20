@@ -1,0 +1,23 @@
+[
+  {
+    "view": "1280x720",
+    "scene": "15-kapanis.png",
+    "issues": [],
+    "labels": 0,
+    "q": 1
+  },
+  {
+    "view": "1920x1080",
+    "scene": "15-kapanis.png",
+    "issues": [],
+    "labels": 0,
+    "q": 1
+  },
+  {
+    "view": "390x844",
+    "scene": "15-kapanis.png",
+    "issues": [],
+    "labels": 0,
+    "q": 1
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "acilis": {
+    "not": "Karanlık bir oda düşünün. Telefonunuzu cebinizden çıkarmadan kapıya yaklaşıyorsunuz ve kilit kendiliğinden açılıyor. Bunu, telefonla kilit arasında gözle göremediğimiz bir radyo konuşması sağlıyor. Bugün tek bir soruyu takip edeceğiz: Bir cihazın gönderdiği radyo sinyalinden hangi cihaz olduğunu anlayabilir miyiz?",
+    "soru": "Bu soruya şu an evet diyen var mı? Elinizi kaldırın, sonunda tekrar soracağım."
+  },
+  "konusma": {
+    "not": "Telefonla kilit, saniyede birçok kez Bluetooth paketleri gönderiyor. Odadaki kulaklık, akıllı saat ve modem de aynı anda yayın yapıyor; hepsi aynı havayı paylaşıyor. Bu paketlerin çoğu ortalıkta açıkça dolaşıyor, yani duyulabiliyor. Şu an bu salonda, cebinizdeki telefonlar da tam olarak bunu yapıyor.",
+    "soru": "Şu an Bluetooth'u açık olan kaç kişi var?"
+  },
+  "iceri": {
+    "not": "Kilidin kasasını şeffaflaştırıp içine giriyoruz. Ortada Bluetooth çipi var; içinde hem radyo hem küçük bir işlemci bulunuyor. Kartın üst kenarındaki kıvrımlı bakır yol antenin kendisi. Çipin hemen yanındaki küçük metal kutu kristal osilatör: çipin saati. Bu kristale geri döneceğiz, çünkü hikâyenin kilit noktası onda."
+  },
+  "dalga": {
+    "not": "Anten, elektromanyetik bir dalga yayar. Önden bakınca dalga cepheleri bize doğru gelen kabuklar gibi görünür. Yandan bakınca iki alan görürüz: elektrik alanı E dikey, manyetik alan B yatay. İkisi birbirine dik, ikisi de yayılma yönüne dik ve aynı fazda tepe yaparlar. Çizimdeki dalga boyu ölçekli değildir, yalnızca şekli doğru gösterir."
+  },
+  "lab": {
+    "not": "Burada tek bir formül var: ışık hızı eşittir frekans çarpı dalga boyu. 433 megahertzde dalga boyu yaklaşık 69 santimetre, 2,4 gigahertzde yaklaşık 12,5 santimetre, 5 gigahertzde 6 santimetre. Antenler genellikle dalga boyunun dörtte biri ya da yarısı uzunluğundadır; bu yüzden telefonun anteni birkaç santimetredir. Kaydırıcıyla frekansı artırınca dalganın sıklaştığını görüyorsunuz.",
+    "soru": "Garaj kapısı kumandası mı, Wi-Fi modemi mi daha uzun bir antene ihtiyaç duyar?"
+  },
+  "mod": {
+    "not": "Dalga tek başına bilgi taşımaz; bilgiyi ona biz yazarız. Genliği değiştirirsek ASK, frekansı değiştirirsek FSK, fazı değiştirirsek PSK elde ederiz. Aşağıdaki dönen ok, bir sembolü temsil eder: yatay izdüşümü I, dikey izdüşümü Q. Verici aslında I ve Q'yu iki dalgaya çevirip toplar; s(t) eşittir I kosinüs eksi Q sinüs. Bu iki sayı birazdan göreceğimiz takımyıldız diyagramının koordinatları olacak."
+  },
+  "imza": {
+    "not": "Aynı fabrikadan çıkmış, aynı model iki kilit aynı mesajı gönderiyor. Tam görünümde izler birebir aynı görünüyor. Yakınlaştırınca ayrışıyorlar: genlikler, yükselme biçimleri ve fazları biraz farklı. Sebep üretim toleransları; kristaller milyonda birkaç parça, yani birkaç ppm sapıyor ve analog bileşenler birebir aynı değil. Mesajın içeriği aynı, ama vericinin fiziksel imzası farklı.",
+    "soru": "Aynı model iki telefonu, sadece seslerini dinleyerek ayırt edebilir miydiniz?"
+  },
+  "sdr": {
+    "not": "Bu farkı yakalamak için yazılım tanımlı radyo, yani SDR kullanıyoruz. Anten sinyali alır, LNA yani düşük gürültülü yükselteç onu güçlendirir. Karıştırıcı, yerel osilatörle çarparak sinyali yüksek frekanstan taban banda indirir; biri sıfır, diğeri 90 derece kaydırılmış iki kol I ve Q'yu verir. ADC bunları sayılara çevirir; HackRF'te her örnek 8 bittir. Bundan sonrası tamamen yazılım."
+  },
+  "takim": {
+    "not": "Her sembol, I yatay ve Q dikey olmak üzere bir noktaya düşer. İdeal vericide 16 düzgün nokta görürüz. CFO, yani frekans kayması, takımyıldızı zamanla döndürür; kaynağı kristalin ppm sapmasıdır. I/Q dengesizliği şekli basıklaştırır ve eğer; kazanç ve faz hatasından gelir. DC ofset bütün şekli kaydırır, faz gürültüsü noktaları yay gibi bulanıklaştırır, yükselteç sıkışması dış noktaları içeri çeker. Bu bozulmaların birleşimi cihazın parmak izidir.",
+    "soru": "Cihaz A ile Cihaz B düğmelerine basalım: hangisinin kristali daha çok sapıyor?"
+  },
+  "kimlik": {
+    "not": "Her sinyalden birkaç özellik çıkarıyoruz: frekans kayması, I/Q kazanç ve faz hatası ve spektrogram. Bu sayılar bir özellik uzayında bir nokta olur ve her cihazın ölçümleri kendi kümesini oluşturur. Yeni bir sinyal gelince sınıflandırıcı en yakın kümeyi bulur ve bir güven skoru verir. Skor eşiğin altındaysa sinyal bilinmeyen cihaz olarak işaretlenir; buna açık küme tanıma denir. Eşiği değiştirince kümelerin sınırının da değiştiğini görüyorsunuz.",
+    "soru": "Eşiği çok yüksek yaparsak ne olur? Kendi telefonumuz da reddedilir mi?"
+  },
+  "replay": {
+    "not": "Şimdi bir saldırgan düşünelim. Telefonun 'aç' sinyalini SDR ile kaydediyor ve sonra kapıya tekrar oynatıyor. Paketin içeriği birebir aynı, yani mesaj geçerli görünüyor. Ama kayıt ve tekrar oynatma zinciri, saldırganın kendi donanımının izini de sinyalin üstüne ekliyor. Parmak izi kayıtlı telefonunkiyle uyuşmadığı için sistem şüpheleniyor. Gerçek sistemlerde dönen kodlar ve sorgu-yanıt protokolleri de replay saldırısını engellemek için kullanılır."
+  },
+  "sinir": {
+    "not": "Burada dürüst olmamız gerekiyor. RF parmak izi sinyalin kopyalanmasını imkânsız hâle getirmez; saldırgan sinyali kaydedebilir ya da izi taklit etmeye çalışabilir. Karar olasılıksaldır: eşiği yükseltirsek yanlış kabul azalır ama yanlış alarm artar. Sıcaklık, cihazın yaşlanması, mesafe ve çok yollu yayılım izi değiştirebilir. Bu yüzden şifreleme ve kimlik doğrulamanın yerine geçmez, onları destekleyen ek bir katmandır.",
+    "soru": "Bir bankanın kapısında sadece buna güvenir miydiniz?"
+  },
+  "kullanim": {
+    "not": "Bu yöntem IoT ağlarında erişim kontrolü için, endüstriyel sensörlerde ve kablosuz tıbbi cihazlarda kullanılıyor. Drone tespitinde ve sahte baz istasyonlarını bulmada da işe yarıyor. Savunma ve elektronik harp alanında yıllardır SEI, yani belirli verici tanıma adıyla biliniyor. Alttaki iki çubuk, projemde kullandığım iki SDR'ın hangi bantları dinleyebildiğini gösteriyor."
+  },
+  "proje": {
+    "not": "Kendi projemde iki soruyu birlikte cevaplamaya çalışıyorum. HackRF One ile sinyali kaydedip parmak izini çıkarıyorum; bu 'kim?' sorusu. KrakenSDR'ın beş faz uyumlu kanalı dairesel bir dizideki beş antene bağlı. Dalga cephesi her antene biraz farklı zamanda, yani farklı fazda ulaşıyor; bu faz farklarından geliş açısını hesaplıyorum. Bu da 'nereden?' sorusu. Not: KrakenSDR 1766 MHz'e kadar çıkıyor, 2,4 GHz için HackRF ya da ek bir dönüştürücü gerekiyor."
+  },
+  "kapanis": {
+    "not": "Baştaki soruya dönelim: bir cihazın radyo sinyalinden hangi cihaz olduğunu anlayabilir miyiz? Çoğu zaman evet, çünkü her vericinin donanımı sinyale kendine özgü bir iz bırakıyor. Ama tek başına değil; güvenliğin bir katmanı olarak, şifreleme ve kimlik doğrulamanın yanında. Dinlediğiniz için teşekkürler, sorularınızı alayım.",
+    "soru": "Başta evet diyenler, fikriniz değişti mi?"
+  }
+}
